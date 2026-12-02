@@ -111,6 +111,7 @@
       pkgs.firefox
       pkgs.home-manager
       pkgs.libsecret
+      pkgs.dua
     ];
 
     fonts.packages = [pkgs.nerd-fonts.fira-code];

@@ -138,10 +138,14 @@
               exclude = [
                 "/home/*/.cache"
                 "/home/*/.steam"
+                "/home/*/.xlcore" # ffxiv
                 "/home/*/.local/share/Steam"
+                "/home/*/.local/share/Trash"
                 "/var/lib/plex"
                 "/var/lib/private/ollama"
                 "/var/lib/swapfile"
+                "/var/lib/monero"
+                "/var/lib/libvirt/images/calpis.qcow2"
               ];
             };
             extraModules = [({...}: {
