@@ -1,6 +1,6 @@
 {inputs, ...}: {
   flake-file.inputs.tangled = {
-    url = "git+https://tangled.org/tangled.org/core?ref=refs/tags/v1.16.1-alpha";
+    url = "git+https://tangled.org/tangled.org/core?ref=refs/tags/v1.20.1";
     inputs.nixpkgs.follows = "nixpkgs";
     # inputs.flake-compat.follows = "flake-compat";
     # Disable useless monorepo inputs
@@ -16,7 +16,7 @@
 
   clan.inventory.instances.import-spindle = {
     module.name = "importer";
-    roles.default.machines.halite = {};
+    # roles.default.machines.halite = {};
     roles.default.extraModules = [
       inputs.tangled.nixosModules.spindle 
       ({pkgs, ... }: {
@@ -53,17 +53,28 @@
     module.name = "importer";
     roles.default.machines.lazurite = {};
     roles.default.extraModules = [
-      inputs.tangled.nixosModules.knot 
+      inputs.tangled.nixosModules.knot-rs 
       ({ ... }: {
         services.tangled = {
-          knot = {
-            enable = true;
-            stateDir = "/var/lib/tangled/knot";
-            repo.scanPath = "/var/lib/tangled/knot/repos";
-            server = {
-              owner = "did:plc:en6yraip4v5hl4aenyxpy4xo";
-              hostname = "knot.kiesen.dev";
-              listenAddr = "0.0.0.0:5555";
+          # knot = {
+          #   enable = false;
+          #   stateDir = "/var/lib/tangled/knot";
+          #   repo.scanPath = "/var/lib/tangled/knot/repos";
+          #   server = {
+          #     owner = "did:plc:en6yraip4v5hl4aenyxpy4xo";
+          #     hostname = "knot.kiesen.dev";
+          #     listenAddr = "0.0.0.0:5555";
+          #   };
+          # };
+          knot-rs = {
+            enable = false;
+            stateDir = "/var/lib/tangled/knot-rs";
+            settings = {
+              server = {
+                owner = "did:plc:en6yraip4v5hl4aenyxpy4xo";
+                hostname = "knot.kiesen.dev";
+                listenAddr = "0.0.0.0:5555";
+              };
             };
           };
         }; 

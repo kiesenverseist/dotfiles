@@ -16,6 +16,7 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
+    crane.url = "github:ipetkov/crane";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     dux = {
       url = "github:duxlabs-dev/dux-shell/stable";
@@ -83,7 +84,7 @@
       };
     };
     tangled = {
-      url = "git+https://tangled.org/tangled.org/core?ref=refs/tags/v1.16.1-alpha";
+      url = "git+https://tangled.org/tangled.org/core?ref=refs/tags/v1.20.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

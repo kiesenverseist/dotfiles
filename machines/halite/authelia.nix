@@ -15,9 +15,4 @@
   #     };
   #   };
   # };
-
-  services.backstitch-sync-server = {
-    enable = true;
-    httpPort = 3001;
-  };
 }

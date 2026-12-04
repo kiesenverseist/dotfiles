@@ -18,6 +18,6 @@
 
   services.backstitch-sync-server = {
     enable = true;
-    httpPort = 3001;
+    port = 3001;
   };
 }

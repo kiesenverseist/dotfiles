@@ -73,7 +73,6 @@
   services.pipewire = {
     alsa.enable = true;
     alsa.support32Bit = true;
-    jack.enable = true;
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -291,27 +290,21 @@
 
       "jellyfin.kiesen.moe".extraConfig = ''
         reverse_proxy http://127.0.0.1:8096
-        # import porkbun
       ''; # there is no port config for jellyfin
       "seerr.kiesen.moe".extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString seerr.port}
-        # import porkbun
       '';
       "sonarr.kiesen.moe".extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString sonarr.settings.server.port}
-        # import porkbun
       '';
       "radarr.kiesen.moe".extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString radarr.settings.server.port}
-        # import porkbun
       '';
       "deluge.kiesen.moe".extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString deluge.web.port}
-        # import porkbun
       '';
       "komga.kiesen.moe".extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString komga.settings.server.port}
-        # import porkbun
       '';
       # "git.kiesen.moe".extraConfig = ''
       #   reverse_proxy http://127.0.0.1:3000
@@ -319,13 +312,15 @@
       # ''; # for when we have a git forge
       "immich.kiesen.moe".extraConfig = ''
         reverse_proxy http://[::1]:${toString immich.port}
-        # import porkbun
       '';
       "bookorbit.kiesen.moe".extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString bookorbit.environment.PORT}
       '';
       "searx.kiesen.moe".extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString searx.settings.server.port}
+      '';
+      "backstitch.kiesen.moe".extraConfig = ''
+        reverse_proxy http://127.0.0.1:3001
       '';
     };
   };

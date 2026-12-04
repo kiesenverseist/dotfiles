@@ -81,7 +81,6 @@
   services.pipewire = {
     alsa.enable = true;
     alsa.support32Bit = true;
-    jack.enable = true;
 
     extraConfig.pipewire-pulse."30-network-publish" = {
       "pulse.cmd" = [
