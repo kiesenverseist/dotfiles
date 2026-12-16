@@ -66,6 +66,16 @@ in {
         enable = true;
         autoStart = false;
       };
+      crobblemon = {
+        enable = true;
+        package = pkgs.writeShellApplication {
+          name = "crobblemon-runner";
+          text = ''java "$@" -jar server.jar nogui'';
+          runtimeInputs = [pkgs.jdk21];
+        };
+        autoStart = false;
+        jvmOpts = "-Xms6G -Xmx12G -XX:+UseZGC -XX:+ZGenerational";
+      };
       gtnh = {
         enable = true;
         package = pkgs.writeShellApplication {
