@@ -93,12 +93,12 @@
 
   wayland.windowManager.hyprland = {
     settings = {
-      exec-once = [
-        "[workspace 7 silent] kitty btop"
-        "[workspace special silent] discord"
-        "[workspace special:memo silent] obsidian"
-        "bash ~/.config/hypr/start-desktop.sh"
-      ];
+      # exec-once = [
+      #   "[workspace 7 silent] kitty btop"
+      #   "[workspace special silent] discord"
+      #   "[workspace special:memo silent] obsidian"
+      #   "bash ~/.config/hypr/start-desktop.sh"
+      # ];
     };
   };
 
