@@ -76,13 +76,6 @@
       url = "github:CodeWithCJ/SparkyFitness?ref=refs/tags/v1.12.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    stylix = {
-      url = "github:danth/stylix";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
     tangled = {
       url = "git+https://tangled.org/tangled.org/core?ref=refs/tags/v1.20.1";
       inputs.nixpkgs.follows = "nixpkgs";

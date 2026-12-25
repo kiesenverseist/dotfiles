@@ -24,7 +24,6 @@
 
       # (config.lib.nixGL.wrap neovide)
       neovide
-      floorp-bin
       obsidian
     ];
 

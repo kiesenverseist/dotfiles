@@ -35,7 +35,7 @@
     # '')
 
     # cli stuff
-    nvtopPackages.full
+    nvtop
     lf
     ctpv
 

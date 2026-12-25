@@ -68,13 +68,13 @@ in {
       };
       crobblemon = {
         enable = true;
-        package = pkgs.writeShellApplication {
-          name = "crobblemon-runner";
-          text = ''java "$@" -jar server.jar nogui'';
-          runtimeInputs = [pkgs.jdk21];
-        };
+        package = pkgs.minecraftServers.neoforge-1_21_1;
         autoStart = false;
         jvmOpts = "-Xms6G -Xmx12G -XX:+UseZGC -XX:+ZGenerational";
+        serverProperties = {
+          # online-mode = false;
+          allow-flight = true;
+        };
       };
       gtnh = {
         enable = true;

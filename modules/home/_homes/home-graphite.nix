@@ -66,7 +66,7 @@
     libvdpau-va-gl
     libva-utils
     #nvapi latencyflex
-    nvtopPackages.amd
+    nvtop
 
     # game dev
     pixelorama
