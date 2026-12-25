@@ -97,7 +97,7 @@
     # remember to do the manual setup of this on first setup on computer
     services.syncthing = {
       enable = lib.mkDefault true;
-      tray.enable = lib.mkDefault true;
+      tray.enable = lib.mkDefault false;
     };
 
     services.kdeconnect = {
