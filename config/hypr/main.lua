@@ -36,8 +36,8 @@ local fileManager = "dux-files"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-  hl.exec_cmd(terminal)
-  hl.exec_cmd("floorp")
+  hl.exec_cmd("firefox")
+  hl.exec_cmd("discord")
 end)
 
 
@@ -241,7 +241,7 @@ hl.config({
 })
 
 hl.gesture({
-    fingers = 3,
+    fingers = 4,
     direction = "horizontal",
     action = "workspace"
 })
@@ -271,6 +271,8 @@ hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + k",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + j",  hl.dsp.focus({ direction = "down" }))
+
+hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move" })
 
 hl.bind(mainMod .. " + SHIFT + h",  hl.dsp.window.swap({ direction = "left" }))
 hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.swap({ direction = "right" }))
@@ -311,6 +313,8 @@ hl.bind(mainMod .. " + CTRL + h",   hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+hl.gesture({ fingers = 3, direction = "pinch", action = "cursor_zoom", zoom_level = 1, mode = "live" })
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
@@ -392,5 +396,5 @@ require("dms.input")
 require("dms.colors")
 require("dms.cursor")
 require("dms.windowrules")
-require("dms.binds")
+-- require("dms.binds")
 require("dms.binds-user")

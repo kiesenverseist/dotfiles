@@ -1,8 +1,12 @@
 {
+  inputs,
   pkgs,
   lib,
   ...
-}: {
+}: let
+  system = pkgs.stdenv.hostPlatform.system;
+  stablePkgs = inputs.nixpkgs-stable.legacyPackages.${system};
+in {
   de.enable = true;
   guiMinimal.enable = true;
   programming.enable = true;
@@ -28,12 +32,13 @@
     pkgs.ferdium
     # pkgs.pdfslicer
 
-    (pkgs.prismlauncher.override {jdks = [pkgs.jdk25 pkgs.jdk17];})
+    (pkgs.prismlauncher.override {jdks = [pkgs.jdk25 pkgs.jdk21 pkgs.jdk17];})
 
-    pkgs.prusa-slicer
+    stablePkgs.prusa-slicer
     pkgs.freecad
 
-    pkgs.virt-viewer
+    stablePkgs.virt-viewer
+    # pkgs.virt-viewer
 
     pkgs.sdrpp
     pkgs.qbittorrent
@@ -42,11 +47,6 @@
   programs.git.settings.user = {
     name = "Ibrahim Fuad";
     email = "creativeibi77@gmail.com";
-  };
-
-  services.syncthing = {
-    enable = true;
-    tray.enable = true;
   };
 
   gtk.enable = lib.mkForce false;

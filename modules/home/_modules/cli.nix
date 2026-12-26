@@ -43,7 +43,7 @@
       neovim-remote
       yadm
       lazygit
-      isd
+      # isd
 
       ## nix stuff
       nixd

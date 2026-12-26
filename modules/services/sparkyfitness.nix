@@ -1,6 +1,6 @@
 {inputs, ...}: {
   flake-file.inputs.sparkyfitness = {
-    url = "github:CodeWithCJ/SparkyFitness?ref=refs/tags/v1.12.1";
+    url = "github:CodeWithCJ/SparkyFitness?ref=refs/tags/v1.14.1";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 

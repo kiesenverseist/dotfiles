@@ -48,7 +48,7 @@
   services.backups.enable = false;
 
   # Enable CUPS to print documents.
-  # services.printing.enable = true;
+  services.printing.enable = true;
 
   programs.steam = {
     enable = true;

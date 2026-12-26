@@ -23,7 +23,7 @@
       neovim-remote
       lazygit
       imagemagick
-      mermaid-cli
+      # mermaid-cli
       ghostscript
       sqlite
       tree-sitter
